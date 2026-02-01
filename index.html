@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Room Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0a0a0a;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .app {
+      width: 90%;
+      max-width: 400px;
+      background: #111;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #00ffff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #status {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #00ffcc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+    <h2>🎧 Voice Call Test</h2>
+
+    <input id="room" placeholder="Room Code will appear here">
+
+    <button onclick="createRoom()">Create Room</button>
+    <button onclick="joinRoom()">Join Room</button>
+
+    <div id="status">Waiting...</div>
+  </div>
+
+  <script>
+    console.log("JS loaded");
+
+    const room = document.getElementById("room");
+    const status = document.getElementById("status");
+
+    function createRoom() {
+      const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+      room.value = code;
+      status.innerText = "Room created: " + code;
+    }
+
+    function joinRoom() {
+      if (room.value === "") {
+        alert("Please enter room code");
+        return;
+      }
+      status.innerText = "Joining room: " + room.value;
+    }
+  </script>
+
+</body>
+</html>
